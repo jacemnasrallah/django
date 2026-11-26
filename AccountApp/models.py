@@ -1,7 +1,12 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import MinLengthValidator, RegexValidator
+from django.utils import timezone
+from django.core.exceptions import ValidationError
 
+def validate_past_date(value):
+    if value >= timezone.localdate():
+        raise ValidationError("Date invalide")
 
 class User(AbstractUser):
     pass
@@ -35,9 +40,15 @@ class Doctor(User):
         Specialty,
         related_name='doctors'
     )
+    class Meta:
+        verbose_name = 'Doctor'
+        verbose_name_plural = 'Doctors'
 
-    def __str__(self):
-        return self.username
+
+# Dans le modèle Speciality
+
+def __str__(self):
+    return self.name
 
 
 class Patient(User):
@@ -52,8 +63,14 @@ class Patient(User):
             )
         ]
     )
+    
+    birth_date = models.DateField(validators=[validate_past_date])
+    # Dans le modèle Patient
+    class Meta:
+        verbose_name = 'Patient'
+        verbose_name_plural = 'Patients'
 
-    birth_date = models.DateField()
+
 
     def __str__(self):
         return self.username
