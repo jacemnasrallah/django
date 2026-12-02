@@ -19,4 +19,6 @@ class AppointmentAdminPerso(admin.ModelAdmin):
     search_fields = ('duration_minutes','doctor__username',)
     list_per_page = 2 
     ordering = ('appointment_date',)
+    # décroissant : ('-appointment_date',)
 
+    
